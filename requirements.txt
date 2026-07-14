@@ -1,0 +1,28 @@
+﻿# Data & Analytics
+pandas>=2.0
+NumPy>=1.24
+openpyxl>=3.1
+scipy>=1.11
+scikit-learn>=1.3
+
+# Visualisation & Dashboard
+matplotlib>=3.7
+Plotly>=5.18
+streamlit>=1.30
+
+# API
+fastapi>=0.110
+uvicorn>=0.27
+
+# PDF & NLP
+reportlab>=4.1
+nltk>=3.8
+regex
+
+# Dev, Testing & Env
+pytest>=7.4
+jupyter
+black>=24.0
+ruff>=0.4
+pre-commit>=3.7
+python-dotenv>=1.0

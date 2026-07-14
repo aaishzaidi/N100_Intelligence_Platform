@@ -1,0 +1,16 @@
+# Environments
+venv/
+.venv/
+.env
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Database & Data
+data/nifty100.db
+output/*.csv
+
+# PDF Reports
+reports/**/*.pdf
+reports/**/*.png
