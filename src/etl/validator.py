@@ -178,3 +178,17 @@ class DataValidator:
             for company_id, count in short_history.items():
                 self.log_failure(table_name, company_id, "N/A", "DQ-16", "WARNING", f"Insufficient history: {count} years")
         return df
+    def run_dq03_fk_integrity(self, child_df: pd.DataFrame, master_tickers: set, table_name: str) -> pd.DataFrame:
+        """DQ-03: FK Integrity (CRITICAL). Rejects orphan rows where company_id is not in companies table."""
+        if 'company_id' in child_df.columns:
+            invalid_mask = ~child_df['company_id'].isin(master_tickers)
+            orphans = child_df[invalid_mask]
+            
+            for _, row in orphans.iterrows():
+                self.log_failure(table_name, row['company_id'], str(row.get('year', 'N/A')), "DQ-03", "CRITICAL", "Orphan row: company_id not in companies table")
+                
+            if not orphans.empty:
+                # Reject orphan rows by keeping only the valid ones
+                child_df = child_df[~invalid_mask]
+                
+        return child_df
