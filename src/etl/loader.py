@@ -22,7 +22,11 @@ def load_core_excel(file_path: str) -> pd.DataFrame:
         elif 'company_id' in df.columns:
             df = df.dropna(subset=['company_id'])
             
-        # 2. Fill Missing NOT NULL constraints with 0.0
+        # 2. Clean Text Columns (Strip whitespace and newlines)
+        for col in df.select_dtypes(include=['object']).columns:
+            df[col] = df[col].apply(lambda x: str(x).strip() if pd.notnull(x) else x)
+            
+        # 3. Fill Missing NOT NULL constraints with 0.0
         not_null_columns = [
             'face_value', 'sales', 'expenses', 
             'operating_profit', 'opm_percentage'
@@ -50,10 +54,13 @@ def load_core_excel(file_path: str) -> pd.DataFrame:
 def load_supplementary_excel(file_path: str) -> pd.DataFrame:
     """
     Loads a supplementary dataset Excel file (header=0).
-    Applies ticker normalisation.
+    Applies ticker normalisation and string stripping.
     """
     try:
         df = pd.read_excel(file_path, header=0)
+        
+        for col in df.select_dtypes(include=['object']).columns:
+            df[col] = df[col].apply(lambda x: str(x).strip() if pd.notnull(x) else x)
         
         if 'company_id' in df.columns:
             df['company_id'] = df['company_id'].apply(normalize_ticker)
@@ -152,6 +159,6 @@ def run_etl_pipeline():
     os.makedirs("output", exist_ok=True)
     pd.DataFrame(audit_log).to_csv("output/load_audit.csv", index=False)
     print("ETL Pipeline Complete. Check output/ directory for audit logs and validation failures.")
-    
+
 if __name__ == "__main__":
     run_etl_pipeline()
