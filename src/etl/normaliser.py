@@ -14,18 +14,26 @@ def normalize_ticker(ticker: str) -> str:
 def normalize_year(year_val) -> str:
     """
     Converts varied financial year formats to YYYY-MM.
-    Handles: 'Mar-23', 'Mar 23', 'March-2023', '2023', 'FY23', 'Dec-22'.
+    Handles: 'Mar-23', 'Mar 23', 'March-2023', '2023', '2024.0', '2024.5', 'FY23', 'TTM'.
     Raises ValueError for unparseable garbage.
     """
     year_str = str(year_val).strip()
+
+    # Pass-through for Trailing Twelve Months (TTM)
+    if year_str.upper() == "TTM":
+        return "TTM"
 
     # Pass-through if it is already perfectly formatted (YYYY-MM)
     if re.match(r'^\d{4}-\d{2}$', year_str):
         return year_str
 
-    # Handle purely numeric years (e.g., 2023 -> 2023-03)
-    if year_str.isdigit() and len(year_str) == 4:
-        return f"{year_str}-03"
+    # 1. BULLETPROOF NUMERIC HANDLING
+    try:
+        num = float(year_str)
+        if 1900 <= num <= 2100:
+            return f"{int(num)}-03"
+    except ValueError:
+        pass # It's not a pure number, move on to text parsing
 
     # Handle FY format (e.g., FY23 -> 2023-03)
     if year_str.upper().startswith("FY"):
