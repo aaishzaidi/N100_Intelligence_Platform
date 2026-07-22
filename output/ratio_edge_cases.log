@@ -1,0 +1,24 @@
+--- SPRINT 2 EDGE CASE LOG ---
+Category | Company | Metric | Source Value | Calc Value | Diff
+
+Formula/Version Discrepancy | ADANIENT | ROE | 13.64% | 8.53% | 5.11%
+Formula/Version Discrepancy | ADANIPOWER | ROE | 57.10% | 48.28% | 8.82%
+Formula/Version Discrepancy | BAJAJFINSV | ROE | 11.72% | 25.85% | 14.13%
+Formula/Version Discrepancy | BEL | ROE | 26.30% | 4744.05% | 4717.75%
+Formula/Version Discrepancy | BPCL | ROE | 41.90% | 35.51% | 6.39%
+Formula/Version Discrepancy | COALINDIA | ROE | 52.00% | 45.17% | 6.83%
+Formula/Version Discrepancy | GODREJCP | ROE | 6.77% | -4.45% | 11.22%
+Formula/Version Discrepancy | HAL | ROE | 28.90% | 3816.58% | 3787.68%
+Data Source Format Issue | INDIGO | ROE | 0.00% | 892.57% | 892.57%
+Formula/Version Discrepancy | IRCTC | ROE | 40.40% | 34.40% | 6.00%
+Formula/Version Discrepancy | LICI | ROE | 63.61% | 49.45% | 14.16%
+Formula/Version Discrepancy | LT | ROE | 10.49% | 77.67% | 67.18%
+Formula/Version Discrepancy | NESTLEIND | ROE | 135.61% | 117.75% | 17.86%
+Formula/Version Discrepancy | PFC | ROE | 19.49% | 26.16% | 6.67%
+Formula/Version Discrepancy | PNB | ROE | 8.70% | 61.32% | 52.62%
+Formula/Version Discrepancy | SBIN | ROE | 17.30% | 0.00% | 17.30%
+Formula/Version Discrepancy | TATAMOTORS | ROE | 49.40% | 37.46% | 11.94%
+Formula/Version Discrepancy | TATASTEEL | ROE | 6.55% | -5.33% | 11.88%
+Data Source Format Issue | TCS | ROE | 0.52% | 50.94% | 50.42%
+Formula/Version Discrepancy | TRENT | ROE | 27.20% | 36.31% | 9.11%
+Data Source Format Issue | TVSMOTOR | ROE | 0.00% | 26.22% | 26.22%
