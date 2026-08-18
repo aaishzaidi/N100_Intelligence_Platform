@@ -4,23 +4,21 @@ load:
 	python -m src.etl.loader
 
 ratios:
-	@echo "Ratio calculation script placeholder (Sprint 2)"
+	python -m src.kpi.ratios
 
 test:
-	pytest tests/
+	python -m pytest tests/ --html=reports/pytest_report.html --self-contained-html
 
 report:
-	@echo "PDF reporting script placeholder"
+	python -m src.scripts.generate_reports
 
 dashboard:
-	@echo "Streamlit dashboard placeholder"
+	python -m streamlit run src/dashboard/app.py
 
 api:
-	@echo "FastAPI server placeholder"
+	python -m uvicorn src.api.main:app --port 8000
 
 clean:
-	rm -f data/nifty100.db
-	rm -rf output/*.csv
-	rm -rf .pytest_cache
-	rm -rf tests/__pycache__
-	rm -rf src/etl/__pycache__
+	rmdir /S /Q __pycache__ 2>nul || echo.
+	rmdir /S /Q .pytest_cache 2>nul || echo.
+	del /Q reports\pytest_report.html 2>nul || echo.
